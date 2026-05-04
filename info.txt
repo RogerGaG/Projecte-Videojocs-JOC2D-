@@ -1,0 +1,109 @@
+Roger Gargallo Galindo
+David Sanz Martínez
+
+----------------------------------------------------------
+--- Introducció del joc i funcionalitats implementades ---
+----------------------------------------------------------
+
+Per al videojoc 2D hem fet una recreació bastant similar del joc en
+el qual ens havíem de basar, el Bugs Bunny Crazy Castle 3. Hem implementat
+algunes funcionalitats del joc original i hem creat 5 nivells; el primer
+d'aquests és idèntic al del joc original, i els altres 4 els hem creat
+nosaltres des de zero.
+
+Hem fet el joc que comença des d'un menú principal on es pot escollir
+anar a jugar directament o obrir els crèdits o les instruccions. Els crèdits
+també es poden obrir des de dintre de la partida amb la tecla 'C' i les
+instruccions amb la tecla 'V'.
+
+En el joc en si tenim 3 vides; un cop perdem les 3, doncs hem de tornar a
+començar el joc des del principi. L'objectiu és passar-se els 5 nivells
+que té el joc, i per aconseguir-ho s'ha de completar cada nivell individualment
+recollint totes les claus del nivell i després passant per la porta final.
+
+Dintre del joc hem implementat diversos ítems. Hem implementat les claus,
+que són necessàries per passar els nivells i es poden trobar en algun lloc
+del nivell o en un mapa al qual s'arriba entrant a unes determinades portes. Un
+altre ítem que hem implementat és el de la pistola, que per cada pistola
+que recollim, podem disparar aquesta quantitat de vegades. Les pistoles
+serveixen per llançar una bala cap a un enemic i matar-lo. Per eliminar els
+enemics també hem implementat la bomba, que també en podem llançar tantes com
+haguem recollit i, un cop les tirem, actuen com un objecte amb gravetat que, quan
+un enemic col·lisioni amb ella, es mori. A més, hem afegit 2 ítems d'utilitat, que
+són ítems que quan hi col·lisionem ens donen un efecte temporal; hi ha un
+ítem que ens permet duplicar la nostra velocitat durant 10 segons i un altre
+ítem que ens permet fer-nos immortals durant 5 segons (els enemics no ens poden
+matar).
+
+Per a aquests ítems implementats hem creat la UI que permet a l'usuari veure quins
+ítems té i permet visualitzar el temps restant que té en els 2 ítems d'utilitat,
+que, tot i veure's en la UI, també es veu quan el personatge té actius aquests
+efectes, ja que canvia una mica a color blau si té la velocitat augmentada o una mica
+a color groc si està en mode immortal. Però, sobretot, la UI també ajuda l'usuari
+a veure quantes claus li fan falta per poder anar a la porta final i completar
+el nivell i quantes vides té restants.
+
+A part d'aquests ítems hem afegit diverses maneres per moure'ns pel nivell. Hem
+implementat les lianes que permeten al personatge pujar i baixar de plataformes
+movent-se verticalment i un bloc que, un cop passem per sobre seu, fa que saltem
+una quantitat determinada de tiles. D'altra banda, hem implementat 3 mètodes de
+transport, que són objectes que un cop estem en els llocs del transport ens
+permeten teletransportar el personatge a un altre lloc definit. D'aquests transports
+hem implementat les escales (pugen o baixen 2 nivells d'altura de tiles), el
+bloc del 'teleport' que ens transporta automàticament a un altre lloc en què
+l'hàgim definit i les tuberies, que també transporten el personatge d'un
+lloc a un altre. Tots aquests mètodes tenen les seves pròpies animacions per
+millorar el 'game feeling'. També hem afegit un bloc de la dinamita que actua
+també com a bloc amb gravetat, però que no es pot recollir, però serveix per
+matar enemics empenyent la dinamita i fent que col·lisioni amb enemics.
+
+Pel que fa als enemics, hem creat 3 enemics diferents. Primer, tenim un enemic
+més petit i simple que simplement va d'esquerra a dreta sense parar; un segon
+enemic que és un caçador que també va donant voltes d'esquerra a dreta sense parar
+però, a més, va disparant bales cada 5 segons en direcció horitzontal. I tenim un
+tercer enemic que és l'ànec, que va movent-se pel nivell utilitzant transports i
+lianes per canviar d'altures dintre del nivell; aquest enemic és més complex, va
+movent-se d'esquerra a dreta però cada cop que està davant d'un transport o una
+liana té una probabilitat del 33,3% d'agafar el transport o la liana, i llavors
+té un moviment bastant aleatori. Òbviament, aquests enemics tots tenen les seves
+pròpies animacions corresponents.
+
+Per als nivells i objectes (ja siguin transports, ítems o enemics) hem creat el
+spritesheet corresponent i el tilesheet per fer la part visual del joc, a part
+d'altres pantalles com les dels crèdits, les instruccions, la UI, el menú principal
+o altres pantalles d'inici i final de nivell en què hem utilitzat part de les textures
+ja creades i codi per dibuixar aquestes pantalles. Per als nivells, hem creat per cada
+un 3 fitxers: un per guardar la informació del nivell (on estan els objectes, els
+enemics, els transports, les portes... etc.), un altre per guardar les coordenades dels
+tiles utilitzats i un altre fitxer per guardar un collisionmap i així poder diferenciar
+els blocs d'"aire", els blocs de terra, els blocs sòlids, els blocs amb terra diagonal
+en els 2 sentits i els blocs de lianes.
+
+Per millorar el 'game feeling' encara més hem afegit sons i música que milloren
+l'experiència de l'usuari durant les partides.
+
+
+--------------------
+--- Instruccions ---
+--------------------
+
+L'objectiu del joc, com ja està explicat, és passar tots els nivells agafant totes les
+claus del nivell i després passant per la porta final. Per aconseguir-ho cal evitar els
+enemics, que ens poden matar i fer que haguem de tornar a començar el nivell actual, o, si ens hem
+quedat sense les 3 vides inicials, ens fa que haguem de tornar a començar des del
+primer nivell. Per facilitar-nos passar el nivell podem utilitzar els ítems que ens donen
+habilitats especials o ens permeten tenir maneres per matar els enemics.
+
+Per completar el joc cal saber les tecles que ens permeten actuar dintre de la partida,
+unes tecles que estan definides en les instruccions i que són les següents:
+- Per moure el personatge utilitzar les fletxes d'esquerra o dreta.
+- Per moure el personatge en les lianes utilitzar qualsevol de les 4 fletxes de direcció.
+- Per utilitzar els transports utilitzar la fletxa cap avall.
+- Per entrar a una porta utilitzar la fletxa cap amunt.
+- Per disparar utilitzar la tecla 'M'.
+- Per llançar una bomba utilitzar la tecla 'N'.
+- Per obrir les instruccions utilitzar la tecla 'V'.
+- Per obrir els crèdits utilitzar la tecla 'C'.
+- Per atorgar immortalitat de manera indefinida utilitzar la tecla 'G'.
+- Per agafar totes les claus necessàries utilitzar la tecla 'K'.
+- Per canviar de nivell utilitzar les tecles del nivell corresponent de l'1 al 5.

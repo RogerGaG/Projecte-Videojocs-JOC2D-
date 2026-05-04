@@ -1,0 +1,12 @@
+LEVEL
+tilemap levels/tilemapDoorMap.txt
+collisionmap levels/collisionmapDoorMap.txt
+
+bugs 3 4
+
+objeto 4 5
+
+final
+
+
+

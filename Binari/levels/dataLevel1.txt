@@ -1,0 +1,32 @@
+LEVEL
+tilemap levels/tilemapLevel1.txt
+collisionmap levels/collisionmapLevel1.txt
+
+bugs 10 6
+
+keys 4
+8 1
+8 5
+11 3
+12 7
+
+dinamites 1
+7 7
+
+pato 1
+2 6
+
+up 1 
+14 8 salto 8
+
+doors 4
+3 6 key
+4 4 key
+7 2 key
+11 0 key
+
+exitdoor 5 0
+
+final
+
+

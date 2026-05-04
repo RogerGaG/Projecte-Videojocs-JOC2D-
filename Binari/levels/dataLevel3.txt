@@ -1,0 +1,64 @@
+LEVEL
+tilemap levels/tilemapLevel3.txt
+collisionmap levels/collisionmapLevel3.txt
+
+bugs 9 13
+
+keys 3
+31 12
+9 5
+19 12
+
+bomba 2
+9 9
+22 7
+
+velocidad 1
+11 3
+
+immortal 1
+13 7
+
+doors 9
+5 13 key
+5 11 pistola
+9 2 key
+11 6 key
+16 13 bomba
+29 13 key
+21 0 key
+23 6 key
+29 4 key
+
+dinamites 1
+25 12
+
+pato 1
+0 13
+
+pajaro 2
+17 1
+2 3
+
+cazador 1
+22 4
+
+up 1
+24 5 salto 4
+
+teleport 1
+1 2 19 0
+
+escaleras 1
+17 11 18 13
+
+tube 2
+3 2 2 13
+30 9 30 13 
+
+exitdoor 29 11
+
+final
+
+
+
